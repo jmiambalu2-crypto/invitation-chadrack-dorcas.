@@ -817,3 +817,30 @@ const CONFIG = {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (t) { io.observe(t); });
+  } else targets.forEach(function (t) { t.classList.add("in"); });
+
+  /* ---------- Ouverture de l'enveloppe ---------- */
+  var intro = $("#intro"), env = $("#envelope"), opened = false;
+  function openInvitation() {
+    if (opened) return; opened = true;
+    var k = reduce ? 0.05 : 1;
+    env.classList.add("step-seal");
+    setTimeout(function () { env.classList.add("step-flap"); }, 650 * k);
+    setTimeout(function () { env.classList.add("step-card"); }, 1500 * k);
+    setTimeout(function () { intro.classList.add("leaving"); }, 3000 * k);
+    setTimeout(function () {
+      intro.classList.add("hide"); document.body.classList.remove("locked"); window.scrollTo(0, 0);
+      setTimeout(function () { intro.style.display = "none"; }, 1000);
+      onScroll();
+    }, 3500 * k);
+  }
+  $("#openBtn").addEventListener("click", openInvitation);
+  $("#seal").addEventListener("click", openInvitation);
+  $("#openBtn").focus && $("#openBtn").focus({ preventScroll: true });
+
+  onScroll();
+})();
+</script>
+</body>
+</html>
